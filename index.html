@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна №8 — Гра: В кого більше число</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            font-size: 22px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let userName = "";
+
+        
+        while (!userName || userName.trim() === "") {
+            userName = prompt("Введіть своє ім’я для початку гри:");
+            if (!userName || userName.trim() === "") {
+                alert("Ім’я не може бути порожнім! Спробуйте ще раз.");
+            }
+        }
+
+        let userScore = 0;
+        let compScore = 0;
+
+        
+        let title = document.createElement("h1");
+        title.innerText = `Гра: В кого більше число`;
+        document.body.appendChild(title);
+
+        let score = document.createElement("h2");
+        score.innerText = `${userName}: ${userScore} | Комп’ютер: ${compScore}`;
+        document.body.appendChild(score);
+
+        let result = document.createElement("div");
+        result.id = "result";
+        document.body.appendChild(result);
+
+        let button = document.createElement("button");
+        button.innerText = "Кинути число 🎲";
+        document.body.appendChild(button);
+
+        button.onclick = () => {
+            let userNum = Math.floor(Math.random() * 10) + 1;
+            let compNum = Math.floor(Math.random() * 10) + 1;
+
+            let message = `${userName} отримав ${userNum}, комп’ютер — ${compNum}. `;
+
+            if (userNum > compNum) {
+                userScore++;
+                message += ` Очко ${userName}!`;
+            } else if (compNum > userNum) {
+                compScore++;
+                message += " Очко комп’ютеру!";
+            } else {
+                message += " Нічия!";
+            }
+
+            score.innerText = `${userName}: ${userScore} | Комп’ютер: ${compScore}`;
+            result.innerText = message;
+
+            if (userScore === 3 || compScore === 3) {
+                button.disabled = true;
+                result.innerText += userScore === 3
+                    ? `\n ${userName} переміг!`
+                    : `\n Переміг комп’ютер!`;
+            }
+        };
+    </script>
+</body>
+</html>
